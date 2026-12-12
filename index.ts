@@ -13,9 +13,9 @@ const doSrenko = (gap: number) => {
     results.push(result);
 }
 
-for (let gap = 500;  gap <= 5000; gap += 250) doSrenko(gap);
+for (let gap = 250;  gap <= 5000; gap += 250) doSrenko(gap);
 
 console.log();
 console.log('RESULTS');
-results.sort((a, b) => b.points - a.points);
-results.forEach(setup => console.log('gap', setup.gap, setup.winRate + '%', setup.points + ' points'));
+results.sort((a, b) => b.result - a.result);
+results.forEach(result => console.log('gap', result.gap, 'result', result.result + '%', 'assets', result.assets, 'winRate', result.winRate + '%'));

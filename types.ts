@@ -31,7 +31,8 @@ export enum Color {
 export type Result = {
     gap: number,
     winRate: number,
-    points: number,
+    assets: number,
+    result: number // %
 }
 
 export type Results = Array<Result>;
