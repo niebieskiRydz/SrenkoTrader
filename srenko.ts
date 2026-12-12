@@ -1,12 +1,12 @@
-import type { Binary, Candles } from "./types";
+import type { CandleType, Candles, Srenkos } from "./types";
 
-export const formatSrenko = (candles: Candles, gap: number): Binary => {
+export const getSrenko = (candles: Candles, gap: number): Srenkos => {
 
     let lowPoint: number | undefined = undefined;
     let highPoint: number | undefined = undefined;
-    let renkos: Binary = [];
+    let srenkos: Srenkos = [];
 
-    const addSrenko = (direction: number) => {
+    const addSrenko = (direction: number, candle: CandleType) => {
         if (lowPoint === undefined || highPoint === undefined) return;
 
         if (direction === 1) {
@@ -17,7 +17,18 @@ export const formatSrenko = (candles: Candles, gap: number): Binary => {
             highPoint = lowPoint;
             lowPoint = highPoint - gap;
         }
-        renkos.push(direction);
+
+        if (srenkos.length > 0) {
+            srenkos[srenkos.length - 1].closeTime = candle.time;
+        }
+
+        srenkos.push({
+            openTime: candle.time,
+            closeTime: '',
+            lowPoint: lowPoint,
+            highPoint: highPoint,
+            direction: direction,
+        });
     }
 
     candles.forEach(candle => {
@@ -30,10 +41,14 @@ export const formatSrenko = (candles: Candles, gap: number): Binary => {
             highPoint = price + gap;
         }
         else {
-            while (price >= highPoint + gap) addSrenko(1);
-            while (price <= lowPoint - gap) addSrenko(0);
+            while (price >= highPoint + gap) addSrenko(1, candle);
+            while (price <= lowPoint - gap) addSrenko(0, candle);
         }
     });
 
-    return renkos;
+    if (srenkos.length > 0 && candles.length > 0) {
+        srenkos[srenkos.length - 1].closeTime = candles[candles.length - 1].time;
+    }
+
+    return srenkos;
 }
