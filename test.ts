@@ -1,6 +1,6 @@
-import { type Binary, type TestResult } from "./types";
+import { type Binary, type Result } from "./types";
 
-export const testModel = (srenko: Binary, gap: number): TestResult => {
+export const testModel = (srenko: Binary, gap: number): Result => {
     let guessed = 0;
     let points = 0;
 
@@ -14,6 +14,7 @@ export const testModel = (srenko: Binary, gap: number): TestResult => {
 
     let total = srenko.length - 1;
     return {
+        gap: gap,
         corectness: Number((guessed / total * 100).toFixed()),
         points: points,
     }

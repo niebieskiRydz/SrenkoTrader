@@ -45,17 +45,10 @@ export enum Color {
     neutral = 'BLUE',
 };
 
-export type TestResult = {
+export type Result = {
+    gap: number,
     corectness: number,
     points: number,
-};
-
-export type Setup = {
-    gap?: number,
-    combinationLength?: number,
-    minOccurences?: number, // nie poprawiło w ogóle wyników
-    minProbability?: number, // w niektórych odrobinę podniosło, ale w najlepszych bez różnicy
-    testResult: TestResult,
 }
 
-export type Setups = Array<Setup>;
+export type Results = Array<Result>;
